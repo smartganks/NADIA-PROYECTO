@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regularización Financiera & Logística — Cevichería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1a14;
+    --ink-2: #2a3d30;
+    --ink-3: #5a6e61;
+    --paper: #f4f0e6;
+    --paper-2: #ece8da;
+    --paper-3: #e2dece;
+    --jade: #1a7a52;
+    --jade-light: #2db57a;
+    --jade-pale: #d6f0e5;
+    --coral: #c94d2b;
+    --gold: #b8860b;
+    --gold-light: #e6a817;
+    --gold-pale: #fdf3d0;
+    --white: #fdfcf8;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(244, 240, 230, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--jade);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-3);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--jade); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -5%; top: 10%; bottom: 10%;
+    width: 45%;
+    background: var(--jade);
+    border-radius: 3px 0 0 3px;
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--jade);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2rem; height: 1px; background: var(--jade);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--jade);
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink-3); max-width: 38ch;
+    font-weight: 300; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; align-items: center;
+  }
+  .hero-badge {
+    background: var(--ink); color: var(--paper);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-meta-text { font-size: 0.8rem; color: var(--ink-3); }
+  .hero-meta-text strong { display: block; color: var(--ink); font-weight: 500; }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+  .hero-card {
+    background: var(--white);
+    padding: 2.5rem;
+    width: 100%; max-width: 360px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .hero-card-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-title {
+    font-family: var(--serif);
+    font-size: 1.3rem; color: var(--ink);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .hero-stat {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--paper-3);
+    font-size: 0.85rem; color: var(--ink-2);
+  }
+  .hero-stat:last-child { border-bottom: none; }
+  .hero-stat-val {
+    font-family: var(--serif);
+    font-size: 1.3rem; color: var(--jade);
+  }
+  .hero-stat-val.danger { color: var(--coral); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--jade);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 1.5rem; height: 1px; background: var(--jade);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-lead {
+    font-size: 1.05rem; color: var(--ink-3);
+    font-weight: 300; max-width: 55ch; margin-bottom: 3.5rem;
+  }
+
+  /* OBJETIVO */
+  .objetivo {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .objetivo .section-tag { color: var(--jade-light); }
+  .objetivo .section-tag::before { background: var(--jade-light); }
+  .objetivo .section-title { color: var(--white); }
+  .objetivo .section-lead { color: rgba(244,240,230,0.65); }
+  .objetivo-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .objetivo-item {
+    background: var(--ink);
+    padding: 2rem;
+  }
+  .objetivo-num {
+    font-family: var(--serif);
+    font-size: 3.5rem; line-height: 1;
+    color: var(--jade-light); opacity: 0.3;
+    margin-bottom: 1rem;
+  }
+  .objetivo-item-title {
+    font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.03em; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .objetivo-item-desc {
+    font-size: 0.85rem; color: rgba(244,240,230,0.55);
+    line-height: 1.6;
+  }
+
+  /* INDICADORES */
+  .indicadores { background: var(--paper-2); }
+  .indicadores-split {
+    display: grid; grid-template-columns: 5fr 7fr;
+    gap: 5rem; align-items: center;
+  }
+  .big-number {
+    font-family: var(--serif);
+    font-size: clamp(7rem, 15vw, 11rem);
+    line-height: 0.9;
+    color: var(--jade);
+    position: relative;
+  }
+  .big-number sup {
+    font-size: 0.3em; top: -0.3em; position: relative;
+    color: var(--jade-light);
+  }
+  .big-number-label {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-3);
+    margin-top: 1rem;
+  }
+  .insight-box {
+    background: var(--white);
+    padding: 2rem;
+    border-top: 3px solid var(--jade);
+    margin-bottom: 1.5rem;
+  }
+  .insight-box h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem; color: var(--jade);
+    margin-bottom: 0.75rem;
+  }
+  .insight-box p {
+    font-size: 0.9rem; color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .pareto-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+    padding: 0.4rem 0.9rem;
+    margin-top: 1rem;
+  }
+
+  /* CRONOGRAMA */
+  .cronograma { background: var(--white); }
+  .timeline {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+    margin-top: 1rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; top: 2.25rem; left: 12.5%; right: 12.5%;
+    height: 1px; background: var(--paper-3);
+    z-index: 0;
+  }
+  .timeline-item {
+    position: relative; z-index: 1;
+    padding: 0 1.5rem 2rem;
+    border-right: 1px solid var(--paper-3);
+  }
+  .timeline-item:last-child { border-right: none; }
+  .timeline-dot {
+    width: 1.5rem; height: 1.5rem;
+    background: var(--white);
+    border: 2px solid var(--jade);
+    border-radius: 50%;
+    margin: 1.5rem auto 2rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot-inner {
+    width: 0.5rem; height: 0.5rem;
+    background: var(--jade);
+    border-radius: 50%;
+  }
+  .timeline-week {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--jade);
+    text-align: center; margin-bottom: 0.25rem;
+  }
+  .timeline-focus {
+    font-family: var(--serif);
+    font-size: 1.1rem; color: var(--ink);
+    text-align: center; margin-bottom: 0.75rem;
+  }
+  .timeline-desc {
+    font-size: 0.8rem; color: var(--ink-3);
+    text-align: center; line-height: 1.6;
+  }
+  .timeline-tasks {
+    margin-top: 1.25rem;
+    list-style: none;
+  }
+  .timeline-tasks li {
+    font-size: 0.78rem; color: var(--ink-2);
+    padding: 0.4rem 0;
+    border-top: 1px dashed var(--paper-3);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .timeline-tasks li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--jade-light); font-size: 0.7rem;
+  }
+
+  /* SEMANAS DETAIL */
+  .semana-detail { background: var(--paper); }
+  .semana-detail:nth-child(even) { background: var(--paper-2); }
+
+  .semana-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .semana-grid.reverse { direction: rtl; }
+  .semana-grid.reverse > * { direction: ltr; }
+
+  .semana-label {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--jade);
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .semana-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .semana-intro {
+    font-size: 0.95rem; color: var(--ink-3);
+    line-height: 1.7; margin-bottom: 2rem;
+  }
+  .task-list { list-style: none; }
+  .task-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-icon {
+    width: 2rem; height: 2rem; min-width: 2rem;
+    background: var(--jade-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+    color: var(--jade);
+  }
+  .task-name {
+    font-weight: 600; font-size: 0.85rem;
+    color: var(--ink); margin-bottom: 0.2rem;
+  }
+  .task-desc {
+    font-size: 0.8rem; color: var(--ink-3); line-height: 1.5;
+  }
+
+  /* MARGEN CHART */
+  .chart-section { background: var(--ink); }
+  .chart-section .section-tag { color: var(--jade-light); }
+  .chart-section .section-tag::before { background: var(--jade-light); }
+  .chart-section .section-title { color: var(--white); }
+  .chart-section .section-lead { color: rgba(244,240,230,0.5); }
+
+  .chart-bars {
+    display: flex; flex-direction: column; gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .chart-row {
+    display: grid; grid-template-columns: 180px 1fr 70px;
+    align-items: center; gap: 1.25rem;
+  }
+  .chart-label {
+    font-size: 0.85rem; color: rgba(244,240,230,0.7);
+    text-align: right; font-weight: 400;
+  }
+  .chart-bar-track {
+    height: 2.25rem;
+    background: rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+  .chart-bar-fill {
+    height: 100%;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 0.75rem;
+    font-size: 0.8rem; font-weight: 600;
+    transition: width 1s ease-out;
+  }
+  .chart-bar-fill.green {
+    background: var(--jade);
+    color: rgba(255,255,255,0.9);
+  }
+  .chart-bar-fill.orange {
+    background: var(--coral);
+    color: rgba(255,255,255,0.9);
+  }
+  .chart-pct {
+    font-family: var(--serif);
+    font-size: 1.2rem; color: var(--white);
+  }
+  .chart-note {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    font-size: 0.82rem; color: rgba(244,240,230,0.45);
+    font-style: italic;
+  }
+  .chart-note strong { color: var(--jade-light); font-style: normal; }
+
+  /* INVENTARIO */
+  .inventario { background: var(--paper-2); }
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+  .inv-table thead th {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-3);
+    text-align: left; padding: 1rem 1.5rem;
+    background: var(--paper-3);
+    border-bottom: 2px solid var(--ink);
+  }
+  .inv-table tbody tr {
+    border-bottom: 1px solid var(--paper-3);
+    transition: background 0.15s;
+  }
+  .inv-table tbody tr:hover { background: var(--white); }
+  .inv-table tbody td {
+    padding: 1.1rem 1.5rem;
+    font-size: 0.9rem; color: var(--ink-2);
+  }
+  .inv-table td.ok { color: var(--jade); font-weight: 600; }
+  .inv-table td.warn { color: var(--coral); font-weight: 600; }
+  .inv-action {
+    background: var(--white);
+    border-left: 3px solid var(--jade);
+    padding: 1.25rem 1.75rem;
+    font-size: 0.88rem; color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .inv-action strong { color: var(--jade); }
+
+  /* LOGISTICA */
+  .logistica { background: var(--white); }
+  .logistica-split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .logistics-card {
+    background: var(--paper);
+    padding: 2.5rem;
+  }
+  .logistics-card-icon {
+    font-size: 1.8rem; margin-bottom: 1rem; line-height: 1;
+    color: var(--jade);
+  }
+  .logistics-card h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem; color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .logistics-card p {
+    font-size: 0.9rem; color: var(--ink-3);
+    line-height: 1.7; margin-bottom: 1rem;
+  }
+  .logistics-card p:last-child { margin-bottom: 0; }
+
+  /* CITA */
+  .cita {
+    background: var(--jade);
+    text-align: center;
+    padding: 8rem 2.5rem;
+  }
+  .cita-text {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--white);
+    line-height: 1.4; max-width: 700px; margin: 0 auto 2rem;
+    font-style: italic;
+  }
+  .cita-author {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.55);
+  }
+  .cita-ornament {
+    font-family: var(--serif);
+    font-size: 8rem; line-height: 0.5;
+    color: rgba(255,255,255,0.1);
+    display: block; margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  /* CTA */
+  .cta { background: var(--paper); text-align: center; padding: 7rem 2.5rem; }
+  .cta-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--jade);
+    margin-bottom: 1.5rem;
+  }
+  .cta h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--ink); line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .cta p {
+    font-size: 1rem; color: var(--ink-3);
+    max-width: 45ch; margin: 0 auto 3rem;
+    font-weight: 300;
+  }
+  .cta-meta {
+    display: inline-flex; flex-direction: column; gap: 0.5rem;
+    align-items: center;
+  }
+  .cta-name {
+    font-family: var(--serif);
+    font-size: 1.5rem; color: var(--ink);
+  }
+  .cta-duration {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--jade);
+    background: var(--jade-pale);
+    padding: 0.35rem 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span {
+    font-size: 0.75rem; color: rgba(244,240,230,0.3);
+    letter-spacing: 0.05em;
+  }
+  .footer-dot {
+    width: 0.4rem; height: 0.4rem;
+    background: var(--jade); border-radius: 50%;
+  }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; }
+    .hero::before { display: none; }
+    .hero-text { padding-right: 0; }
+    .hero-right { padding: 2rem 0; }
+    .objetivo-grid { grid-template-columns: 1fr; }
+    .indicadores-split { grid-template-columns: 1fr; gap: 2rem; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .semana-grid, .semana-grid.reverse, .logistica-split { grid-template-columns: 1fr; direction: ltr; }
+    .chart-row { grid-template-columns: 120px 1fr 50px; gap: 0.75rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Regularización Financiera</div>
+  <ul class="nav-links">
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#margen">Margen</a></li>
+    <li><a href="#inventario">Inventario</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-text reveal">
+    <p class="hero-eyebrow">Propuesta de Plan de Trabajo</p>
+    <h1>Regularización<br><em>Financiera</em><br>& Logística</h1>
+    <p class="hero-sub">Un sistema integral para erradicar las fugas de dinero, estandarizar costos y dejar DiVal 100% operativo en 4 semanas.</p>
+    <div class="hero-meta">
+      <div class="hero-badge">Consultora: Nadia</div>
+      <div class="hero-meta-text">
+        <strong>Duración</strong>
+        4 Semanas de trabajo
+      </div>
+    </div>
+  </div>
+  <div class="hero-right reveal reveal-delay-2">
+    <div class="hero-card">
+      <div class="hero-card-title">Diagnóstico Inicial</div>
+      <div class="hero-stat">
+        <span>Merma técnica pescado</span>
+        <span class="hero-stat-val danger">40%</span>
+      </div>
+      <div class="hero-stat">
+        <span>Leche de Tigre — margen</span>
+        <span class="hero-stat-val">85%</span>
+      </div>
+      <div class="hero-stat">
+        <span>Pescado Frito — margen</span>
+        <span class="hero-stat-val danger">45%</span>
+      </div>
+      <div class="hero-stat">
+        <span>Semanas para resultados</span>
+        <span class="hero-stat-val">4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVO -->
+<section class="objetivo" id="objetivo">
+  <div class="section-inner">
+    <p class="section-tag reveal">Objetivo Estratégico</p>
+    <h2 class="section-title reveal reveal-delay-1">Tres problemas.<br>Un plan.</h2>
+    <p class="section-lead reveal reveal-delay-2">Eliminar el manejo "al tanteo", erradicar las fugas de dinero y dejar el sistema DiVal 100% operativo para controlar el inventario y maximizar la rentabilidad.</p>
+    <div class="objetivo-grid reveal reveal-delay-3">
+      <div class="objetivo-item">
+        <div class="objetivo-num">01</div>
+        <div class="objetivo-item-title">Cero gestión "al tanteo"</div>
+        <p class="objetivo-item-desc">Cada decisión financiera respaldada por datos reales, no por estimaciones. Estructura de costos clara y documentada.</p>
+      </div>
+      <div class="objetivo-item">
+        <div class="objetivo-num">02</div>
+        <div class="objetivo-item-title">Erradicar fugas de dinero</div>
+        <p class="objetivo-item-desc">Identificar y cerrar cada punto de pérdida: merma no registrada, compras de emergencia, y billetera única.</p>
+      </div>
+      <div class="objetivo-item">
+        <div class="objetivo-num">03</div>
+        <div class="objetivo-item-title">DiVal 100% operativo</div>
+        <p class="objetivo-item-desc">Sistema parametrizado con insumos, recetas enlazadas y perfiles de acceso configurados para proteger el inventario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICADORES -->
+<section class="indicadores" id="indicadores">
+  <div class="section-inner">
+    <div class="indicadores-split">
+      <div class="reveal">
+        <div class="big-number">40<sup>%</sup></div>
+        <p class="big-number-label">Merma técnica en pescado</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="section-tag">Indicadores Críticos</p>
+        <h2 class="section-title">Sincerando<br>los números</h2>
+        <div class="insight-box">
+          <h3>El insumo más volátil</h3>
+          <p>El pescado es el corazón del negocio y el mayor riesgo financiero. Una gestión ineficiente de la merma — cabeza, piel, espinazo — destruye el margen neto. El plan busca estandarizar el costo de la <strong>pulpa limpia</strong> como unidad de medida real.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Regla de Pareto aplicada</h3>
+          <p>Controlaremos el 20% de los insumos que generan el 80% del valor del inventario. Foco quirúrgico, no control exhaustivo de todo.</p>
+        </div>
+        <span class="pareto-tag">⚡ Regla 80/20 como principio rector</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="cronograma" id="cronograma">
+  <div class="section-inner">
+    <p class="section-tag reveal">Cronograma de trabajo</p>
+    <h2 class="section-title reveal reveal-delay-1">4 semanas.<br>Resultados medibles.</h2>
+    <p class="section-lead reveal reveal-delay-2">Cada semana tiene un foco claro, entregables concretos y construye sobre la anterior.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-week">Semana 1</div>
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-focus">Estructura<br>Financiera</div>
+        <div class="timeline-desc">Cimientos sólidos para todo lo que viene</div>
+        <ul class="timeline-tasks">
+          <li>Mapeo costos fijos vs. variables</li>
+          <li>Punto de equilibrio diario</li>
+          <li>Costos invisibles incluidos</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-week">Semana 2</div>
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-focus">Costeo Real<br>Food Cost</div>
+        <div class="timeline-desc">Cada plato con su costo real</div>
+        <ul class="timeline-tasks">
+          <li>Recetario estándar con pesaje</li>
+          <li>Factor merma por insumo</li>
+          <li>Margen de contribución por plato</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-week">Semana 3</div>
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-focus">Automatización<br>DiVal</div>
+        <div class="timeline-desc">El sistema trabaja solo</div>
+        <ul class="timeline-tasks">
+          <li>Carga técnica de insumos</li>
+          <li>Enlace de recetas al stock</li>
+          <li>Separación caja chica</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-week">Semana 4</div>
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-focus">Auditoría<br>& Blindaje</div>
+        <div class="timeline-desc">Cierre y protección del sistema</div>
+        <ul class="timeline-tasks">
+          <li>Control cruzado inventario</li>
+          <li>Perfiles DiVal restringidos</li>
+          <li>Protocolo nocturno compras</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA 1 -->
+<section class="semana-detail" id="semana1">
+  <div class="section-inner">
+    <div class="semana-grid">
+      <div class="reveal">
+        <span class="semana-label">Semana 1</span>
+        <h2 class="semana-title">Estructura<br>Financiera</h2>
+        <p class="semana-intro">Antes de optimizar cualquier cosa, necesitamos saber exactamente cuánto cuesta existir. Esta semana construimos la base numérica del negocio.</p>
+        <ul class="task-list">
+          <li class="task-item">
+            <div class="task-icon">CF</div>
+            <div>
+              <div class="task-name">Costos Fijos vs. Variables</div>
+              <p class="task-desc">Mapeo integral de alquileres, servicios, planillas y costos operativos para separar la operación del gasto administrativo.</p>
+            </div>
+          </li>
+          <li class="task-item">
+            <div class="task-icon">PE</div>
+            <div>
+              <div class="task-name">Punto de Equilibrio Diario</div>
+              <p class="task-desc">Cálculo de la facturación mínima diaria. Saber exactamente cuánto se debe vender cada día solo para cubrir obligaciones.</p>
+            </div>
+          </li>
+          <li class="task-item">
+            <div class="task-icon">CI</div>
+            <div>
+              <div class="task-name">Costos Invisibles</div>
+              <p class="task-desc">Inclusión de comisiones de tarjetas, apps de delivery y packaging — los que nadie registra pero destruyen el margen.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div style="background: var(--ink); padding: 3rem; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+          <p style="font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--jade-light); margin-bottom: 2rem;">Entregable de la semana</p>
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="border-left: 2px solid var(--jade); padding-left: 1.25rem;">
+              <p style="font-size: 0.75rem; color: rgba(244,240,230,0.4); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em;">Documento</p>
+              <p style="color: var(--white); font-weight: 500; font-size: 0.9rem;">Estructura de Costos Completa</p>
+            </div>
+            <div style="border-left: 2px solid var(--jade); padding-left: 1.25rem;">
+              <p style="font-size: 0.75rem; color: rgba(244,240,230,0.4); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em;">Número clave</p>
+              <p style="color: var(--white); font-weight: 500; font-size: 0.9rem;">Punto de equilibrio diario en soles</p>
+            </div>
+            <div style="border-left: 2px solid var(--jade); padding-left: 1.25rem;">
+              <p style="font-size: 0.75rem; color: rgba(244,240,230,0.4); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em;">Acción</p>
+              <p style="color: var(--white); font-weight: 500; font-size: 0.9rem;">Lista de costos invisibles identificados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARGEN CHART -->
+<section class="chart-section" id="margen">
+  <div class="section-inner">
+    <p class="section-tag reveal">Semana 2 — Análisis de Margen</p>
+    <h2 class="section-title" style="color: var(--white);" class="reveal">Margen de Contribución<br>por Plato</h2>
+    <p class="section-lead reveal reveal-delay-1">Identificación de platos estrella vs. platos que pierden dinero. El objetivo es maximizar platos con margen superior al 65% y rediseñar los que no llegan al 50%.</p>
+    <div class="chart-bars reveal reveal-delay-2">
+      <div class="chart-row">
+        <div class="chart-label">Leche de Tigre</div>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill green" style="width: 85%;">85%</div>
+        </div>
+        <div class="chart-pct" style="color: var(--jade-light);">★</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Ceviche Clásico</div>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill green" style="width: 72%;">72%</div>
+        </div>
+        <div class="chart-pct" style="color: var(--jade-light);">★</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Arroz con Mariscos</div>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill green" style="width: 58%;">58%</div>
+        </div>
+        <div class="chart-pct" style="color: rgba(244,240,230,0.4);">—</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Pescado Frito</div>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill orange" style="width: 45%;">45%</div>
+        </div>
+        <div class="chart-pct" style="color: var(--coral);">✕</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 2rem; margin-bottom: 2rem;" class="reveal reveal-delay-3">
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: rgba(244,240,230,0.5);">
+        <div style="width: 1rem; height: 0.5rem; background: var(--jade);"></div>
+        Plato estrella (>65%)
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: rgba(244,240,230,0.5);">
+        <div style="width: 1rem; height: 0.5rem; background: var(--coral);"></div>
+        Requiere rediseño (<50%)
+      </div>
+    </div>
+    <p class="chart-note reveal reveal-delay-4">
+      <strong>Acción Semana 2:</strong> Recetario estándar con pesaje digital junto al maestro cevichero — determinación del factor merma para fijar precios de venta correctos.
+    </p>
+  </div>
+</section>
+
+<!-- SEMANA 3 DIVAL -->
+<section class="semana-detail" id="dival">
+  <div class="section-inner">
+    <div class="semana-grid reverse">
+      <div class="reveal">
+        <span class="semana-label">Semana 3</span>
+        <h2 class="semana-title">Automatización<br>DiVal</h2>
+        <p class="semana-intro">Con los costos reales y las recetas estandarizadas, parametrizamos DiVal para que el sistema haga el trabajo de control automáticamente.</p>
+        <ul class="task-list">
+          <li class="task-item">
+            <div class="task-icon" style="background: var(--paper-3);">⚙</div>
+            <div>
+              <div class="task-name">Carga de Insumos</div>
+              <p class="task-desc">Catalogación técnica en DiVal con unidades de medida correctas: Kg, L, Unid. Sin atajos ni aproximaciones.</p>
+            </div>
+          </li>
+          <li class="task-item">
+            <div class="task-icon" style="background: var(--paper-3);">🔗</div>
+            <div>
+              <div class="task-name">Enlace de Recetas</div>
+              <p class="task-desc">Cada venta descontará automáticamente los gramos de pescado y limón del stock. Control en tiempo real sin esfuerzo manual.</p>
+            </div>
+          </li>
+          <li class="task-item">
+            <div class="task-icon" style="background: var(--paper-3);">💼</div>
+            <div>
+              <div class="task-name">Caja Chica Separada</div>
+              <p class="task-desc">Separación radical del flujo de salón de las compras diarias para eliminar la "billetera única" que nubla la contabilidad real.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div style="background: var(--paper-2); padding: 2.5rem; border-top: 3px solid var(--jade);">
+          <p style="font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--jade); margin-bottom: 1.5rem;">Impacto esperado</p>
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+              <p style="font-size: 0.75rem; color: var(--ink-3); margin-bottom: 0.25rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;">Antes</p>
+              <p style="font-size: 0.9rem; color: var(--coral);">Compras estimadas, inventario invisible, fugas sin detectar</p>
+            </div>
+            <div style="width: 2rem; height: 1px; background: var(--jade-light);"></div>
+            <div>
+              <p style="font-size: 0.75rem; color: var(--jade); margin-bottom: 0.25rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;">Después</p>
+              <p style="font-size: 0.9rem; color: var(--ink-2);">Cada venta descuenta stock. Cada compra registrada. Diferencias detectadas al instante.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVENTARIO SEMANA 4 -->
+<section class="inventario" id="inventario">
+  <div class="section-inner">
+    <p class="section-tag reveal">Semana 4 — Auditoría</p>
+    <h2 class="section-title reveal reveal-delay-1">Control e Inventario</h2>
+    <p class="section-lead reveal reveal-delay-2">Cruce entre el stock teórico de DiVal y el conteo físico real. Las diferencias son las fugas — y las vamos a cerrar.</p>
+    <table class="inv-table reveal reveal-delay-3">
+      <thead>
+        <tr>
+          <th>Insumo Crítico</th>
+          <th>Stock DiVal (Teórico)</th>
+          <th>Conteo Físico</th>
+          <th>Diferencia / Fuga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pescado del Día (Pulpa)</strong></td>
+          <td>12.50 Kg</td>
+          <td>11.80 Kg</td>
+          <td class="warn">−0.70 Kg</td>
+        </tr>
+        <tr>
+          <td><strong>Langostinos 21/25</strong></td>
+          <td>5.00 Kg</td>
+          <td>5.00 Kg</td>
+          <td class="ok">0.00 Kg ✓</td>
+        </tr>
+        <tr>
+          <td><strong>Limón Sutil</strong></td>
+          <td>15.00 Kg</td>
+          <td>13.50 Kg</td>
+          <td class="warn">−1.50 Kg</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="inv-action reveal reveal-delay-4">
+      <strong>Acción correctiva:</strong> Configuración de perfiles en DiVal para restringir anulaciones y proteger el inventario. Protocolo de cierre diario con conciliación automática.
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICA -->
+<section class="logistica" id="logistica">
+  <div class="section-inner">
+    <p class="section-tag reveal">Flujo Logístico</p>
+    <h2 class="section-title reveal reveal-delay-1">Cero compras<br>de emergencia</h2>
+    <p class="section-lead reveal reveal-delay-2">La compra "a la vuelta de la esquina" destruye la rentabilidad del día. Implementamos un sistema que garantiza los insumos antes de abrir puertas.</p>
+    <div class="logistica-split">
+      <div class="logistics-card reveal reveal-delay-2">
+        <div class="logistics-card-icon">📋</div>
+        <h3>Política de Requerimiento Nocturno</h3>
+        <p>Cada cierre de jornada, cocina reporta los insumos que necesita para el día siguiente. Se elimina completamente la compra reactiva y de emergencia.</p>
+        <p>Protocolo documentado con responsable asignado y horario fijo de entrega del reporte.</p>
+      </div>
+      <div class="logistics-card reveal reveal-delay-3">
+        <div class="logistics-card-icon">🔔</div>
+        <h3>Canal Cocina — Administración</h3>
+        <p>Diseño de un canal de comunicación estructurado entre cocina y administración para asegurar que los insumos críticos estén presentes antes de abrir puertas.</p>
+        <p>Lista de insumos críticos con stock mínimo definido. Alerta cuando se cruza el umbral.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITA -->
+<section class="cita">
+  <span class="cita-ornament">"</span>
+  <p class="cita-text">Lo que no se mide, no se puede controlar; y lo que no se controla, no se puede mejorar.</p>
+  <p class="cita-author">Peter Drucker — Aplicado a la Gastronomía</p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="cta-label reveal">¿Empezamos?</p>
+  <h2 class="reveal reveal-delay-1">Transformemos<br>la rentabilidad<br>de su negocio.</h2>
+  <p class="reveal reveal-delay-2">4 semanas de trabajo estructurado, entregables concretos y un sistema que funciona solo cuando terminamos.</p>
+  <div class="cta-meta reveal reveal-delay-3">
+    <span class="cta-name">Consultora Nadia</span>
+    <span class="cta-duration">Proyecto de 4 semanas</span>
+  </div>
+</section>
+
+<footer>
+  <span>Regularización Financiera & Logística — Cevichería</span>
+  <div class="footer-dot"></div>
+  <span>Consultora: Nadia</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  const bars = document.querySelectorAll('.chart-bar-fill');
+  bars.forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = w; }, 300);
+  });
+</script>
+</body>
+</html>
